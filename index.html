@@ -133,6 +133,24 @@
       </div>
     </section>
 
+    <!-- ========== PROJECTS ========== -->
+    <section class="section" id="projects" aria-labelledby="projectsTitle">
+      <div class="container">
+        <p class="section-label reveal" data-i18n="projectsLabel">Meine Arbeit</p>
+        <h2 class="section-title reveal" id="projectsTitle" data-i18n="projectsTitle">Projekte</h2>
+
+        <div class="filter-bar reveal" role="group" aria-labelledby="filterLabel">
+          <span class="visually-hidden" id="filterLabel" data-i18n="filterLabel">Projekte filtern</span>
+          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true" data-i18n="filterAll">Alle</button>
+          <button type="button" class="filter-button" data-filter="firebase" aria-pressed="false">Firebase</button>
+          <button type="button" class="filter-button" data-filter="api" aria-pressed="false">API</button>
+        </div>
+
+        <!-- Filled by project-gallery.ts -->
+        <div class="project-list reveal" id="projectList"></div>
+      </div>
+    </section>
+
   </main>
 
   <script type="module" src="/src/main.ts"></script>
