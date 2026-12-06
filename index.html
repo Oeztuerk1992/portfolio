@@ -17,6 +17,36 @@
 </head>
 <body>
 
+  <!-- First thing for keyboard users: jump over the menu -->
+  <a href="#main" class="skip-link" data-i18n="skipLink">Zum Inhalt springen</a>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="container header-container">
+      <a href="#hero" class="logo" aria-label="Sinan Öztürk, zum Seitenanfang">SÖ<span class="logo-dot">.</span></a>
+
+      <nav class="nav" id="nav" aria-label="Hauptmenü">
+        <a href="#about" class="nav-link" data-i18n="navAbout">Über mich</a>
+        <a href="#skills" class="nav-link" data-i18n="navSkills">Skills</a>
+        <a href="#projects" class="nav-link" data-i18n="navProjects">Projekte</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="language-button" id="languageButton" aria-label="Switch to English">EN</button>
+        <button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+  </main>
+
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
