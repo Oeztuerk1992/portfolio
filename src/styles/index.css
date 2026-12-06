@@ -1,3 +1,4 @@
 /* All style files of the page, in this order */
 @import "./base.css";
 @import "./header.css";
+@import "./hero.css";

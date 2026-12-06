@@ -45,6 +45,35 @@
 
   <main id="main">
 
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <!-- The typing effect replaces this text. Screen readers ignore the animation. -->
+          <p class="hero-role" aria-hidden="true">
+            <span id="typingText">Junior Frontend Developer</span><span class="typing-cursor">|</span>
+          </p>
+          <h1 class="hero-name">
+            Sinan Öztürk
+            <span class="visually-hidden">, Junior Frontend Developer</span>
+          </h1>
+          <p class="hero-text" data-i18n="heroText">Ich baue moderne, barrierearme Web-Anwendungen mit HTML, CSS, JavaScript und TypeScript.</p>
+          <div class="hero-buttons">
+            <a href="#projects" class="button button-filled" data-i18n="heroButtonProjects">Projekte ansehen</a>
+            <a href="#contact" class="button button-outline" data-i18n="heroButtonContact">Kontakt aufnehmen</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-frame">
+          <img src="img/profile.jpg" alt="Porträt von Sinan Öztürk" class="hero-photo" width="800" height="800" fetchpriority="high">
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Nach unten scrollen">
+        <span class="scroll-mouse"></span>
+      </a>
+    </section>
+
   </main>
 
   <script type="module" src="/src/main.ts"></script>
