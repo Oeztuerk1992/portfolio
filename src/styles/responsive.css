@@ -132,7 +132,8 @@
   }
 
   .about-text p,
-  .contact-intro {
+  .contact-intro,
+  .contact-mail {
     font-size: 16px;
   }
 

@@ -1,7 +1,7 @@
 /* ========== CONTACT ========== */
 .contact-intro {
   max-width: 640px;
-  margin-bottom: 32px;
+  margin-bottom: 12px;
   font-size: 18px;
   color: var(--text-muted);
 }
@@ -70,4 +70,19 @@
 
 .form-status.failed {
   color: var(--error);
+}
+
+.contact-mail {
+  margin-bottom: 32px;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.contact-mail a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.contact-mail a:hover {
+  text-decoration: underline;
 }

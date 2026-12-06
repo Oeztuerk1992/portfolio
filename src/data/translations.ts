@@ -41,6 +41,7 @@ const GERMAN = {
   contactLabel: "Schreib mir",
   contactTitle: "Kontakt",
   contactIntro: "Du suchst einen motivierten Junior Frontend Developer? Schreib mir, ich antworte innerhalb von 24 Stunden.",
+  contactMailText: "Direkt per E-Mail:",
   formName: "Name",
   formEmail: "E-Mail",
   formMessage: "Nachricht",
@@ -50,7 +51,7 @@ const GERMAN = {
   formErrorEmail: "Bitte gib eine gültige E-Mail ein.",
   formErrorMessage: "Die Nachricht ist zu kurz (mind. 10 Zeichen).",
   formSuccess: "Danke! Deine Nachricht ist angekommen.",
-  formFailed: "Senden hat nicht geklappt. Bitte versuche es später noch einmal.",
+  formFailed: "Senden hat nicht geklappt. Bitte schreib mir direkt per E-Mail.",
   footerImprint: "Impressum",
   footerPrivacy: "Datenschutz"
 };
@@ -95,6 +96,7 @@ const ENGLISH: Record<TranslationKey, string> = {
   contactLabel: "Write to me",
   contactTitle: "Contact",
   contactIntro: "Looking for a motivated junior frontend developer? Write to me, I will answer within 24 hours.",
+  contactMailText: "Directly by email:",
   formName: "Name",
   formEmail: "Email",
   formMessage: "Message",
@@ -104,7 +106,7 @@ const ENGLISH: Record<TranslationKey, string> = {
   formErrorEmail: "Please enter a valid email.",
   formErrorMessage: "Message is too short (min. 10 characters).",
   formSuccess: "Thanks! Your message has arrived.",
-  formFailed: "Sending failed. Please try again later.",
+  formFailed: "Sending failed. Please write to me directly by email.",
   footerImprint: "Legal notice",
   footerPrivacy: "Privacy policy"
 };
