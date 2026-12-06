@@ -66,7 +66,7 @@ export const PROJECTS: ProjectData[] = [
       en: "Food delivery app with menu and basket. Add dishes, change the amount and see the total price with delivery costs. After ordering, a countdown to the delivery starts. On phones the basket opens as its own view."
     },
     contributions: null,
-    liveUrl: "",
+    liveUrl: "https://oeztuerk1992.github.io/order-App/",
     githubUrl: "https://github.com/Oeztuerk1992/order-App"
   }
 ];
