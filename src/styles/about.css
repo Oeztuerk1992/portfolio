@@ -1,0 +1,21 @@
+/* ========== ABOUT ========== */
+.about-layout {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
+.about-photo {
+  flex-shrink: 0;
+  width: 320px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.about-text p {
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
