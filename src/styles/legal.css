@@ -1,0 +1,42 @@
+/* ========== LEGAL PAGES (Impressum, Datenschutz) ========== */
+.legal {
+  max-width: 800px;
+  padding-top: 60px;
+  padding-bottom: 100px;
+}
+
+.legal-back {
+  display: inline-block;
+  margin-bottom: 40px;
+  color: var(--accent);
+}
+
+.legal-back:hover {
+  text-decoration: underline;
+}
+
+.legal h1 {
+  font-size: 40px;
+  margin-bottom: 32px;
+}
+
+.legal h2 {
+  font-size: 22px;
+  margin: 32px 0 12px;
+}
+
+.legal p,
+.legal li {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.legal ul {
+  padding-left: 20px;
+}
+
+/* Marks text you still have to fill in */
+.todo {
+  color: var(--error);
+  font-weight: 600;
+}
