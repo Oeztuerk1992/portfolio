@@ -7,7 +7,7 @@ import type { ProjectData } from "../types/types";
 export const PROJECTS: ProjectData[] = [
   {
     title: "Join",
-    category: "firebase",
+    category: "webapp",
     isFeatured: true,
     technologies: ["HTML", "CSS", "JavaScript", "Firebase", "Git"],
     image: "img/projects/join-board.jpg",
@@ -38,20 +38,35 @@ export const PROJECTS: ProjectData[] = [
     githubUrl: "https://github.com/Oeztuerk1992/Join-Project"
   },
   {
-    title: "Pokédex",
-    category: "api",
+    title: "Sharkie",
+    category: "game",
     isFeatured: false,
-    technologies: ["HTML", "CSS", "JavaScript", "REST-API"],
-    // TODO: Add a screenshot (img/projects/pokedex.jpg) and the live link.
-    image: "",
-    hoverImage: "",
+    technologies: ["HTML", "CSS", "JavaScript", "Canvas", "OOP"],
+    image: "img/projects/sharkie-gameplay.jpg",
+    hoverImage: "img/projects/sharkie-boss.jpg",
     team: null,
     description: {
-      de: "Pokémon-Daten werden aus einer API geladen und als Karten angezeigt.",
-      en: "Pokémon data is loaded from an API and shown as cards."
+      de: "Jump-and-Run-Spiel in der Tiefsee auf einem Canvas. Münzen und Giftflaschen sammeln, Kugelfische und Quallen besiegen und am Ende den Wal schlagen. Aufgebaut mit Klassen und Vererbung, steuerbar per Tastatur und Touch-Buttons.",
+      en: "Deep-sea jump and run game on a canvas. Collect coins and poison bottles, defeat puffer fish and jelly fish and finally beat the whale. Built with classes and inheritance, playable with keyboard and touch buttons."
+    },
+    contributions: null,
+    liveUrl: "https://sinan-oeztuerk.developerakademie.net/sharkie/index.html",
+    githubUrl: "https://github.com/Oeztuerk1992/sharkie"
+  },
+  {
+    title: "Bestell-App",
+    category: "webapp",
+    isFeatured: false,
+    technologies: ["HTML", "CSS", "JavaScript"],
+    image: "img/projects/order-app-menu.jpg",
+    hoverImage: "img/projects/order-app-basket.jpg",
+    team: null,
+    description: {
+      de: "Lieferdienst-App mit Speisekarte und Warenkorb. Gerichte hinzufügen, Menge ändern und Gesamtpreis mit Lieferkosten sehen. Nach der Bestellung startet ein Countdown bis zur Lieferung. Auf dem Handy öffnet sich der Warenkorb als eigene Ansicht.",
+      en: "Food delivery app with menu and basket. Add dishes, change the amount and see the total price with delivery costs. After ordering, a countdown to the delivery starts. On phones the basket opens as its own view."
     },
     contributions: null,
     liveUrl: "",
-    githubUrl: "https://github.com/Oeztuerk1992/Pokedex"
+    githubUrl: "https://github.com/Oeztuerk1992/order-App"
   }
 ];

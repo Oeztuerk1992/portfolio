@@ -8,7 +8,7 @@ export type LocalizedText = Record<Language, string>;
 export type LocalizedList = Record<Language, string[]>;
 
 /** Category of a project. The filter buttons use these values. */
-export type ProjectCategory = "firebase" | "api";
+export type ProjectCategory = "webapp" | "game";
 
 /** Value of a filter button: one category or "all". */
 export type ProjectFilter = ProjectCategory | "all";
