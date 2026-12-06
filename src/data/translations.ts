@@ -1,0 +1,116 @@
+import type { Language } from "../types/types";
+
+/**
+ * All German texts.
+ * The German text also stands directly in index.html,
+ * so the page is readable even before JavaScript runs.
+ */
+const GERMAN = {
+  skipLink: "Zum Inhalt springen",
+  languageButton: "EN",
+  languageButtonLabel: "Switch to English",
+  burgerOpen: "Menü öffnen",
+  burgerClose: "Menü schließen",
+  navAbout: "Über mich",
+  navSkills: "Skills",
+  navProjects: "Projekte",
+  navContact: "Kontakt",
+  heroText: "Ich baue moderne, barrierearme Web-Anwendungen mit HTML, CSS, JavaScript und TypeScript.",
+  heroButtonProjects: "Projekte ansehen",
+  heroButtonContact: "Kontakt aufnehmen",
+  aboutLabel: "Wer ich bin",
+  aboutTitle: "Über mich",
+  aboutTextOne: "Ich habe Bauingenieurwesen studiert und im Tiefbau gearbeitet. Dort habe ich gelernt, sauber zu planen und dranzubleiben, bis etwas wirklich steht.",
+  aboutTextTwo: "Seit Dezember 2024 mache ich eine Weiterbildung zum Softwareentwickler mit Schwerpunkt Frontend an der Developer Akademie. Ich lerne am besten, indem ich echte Projekte baue, allein und im Team.",
+  aboutTextThree: "Ich wohne in Herne und arbeite gerne vor Ort im Ruhrgebiet oder remote.",
+  skillsLabel: "Was ich kann",
+  skillsTitle: "Skills",
+  skillsLanguages: "Sprachen",
+  skillsTools: "Tools & Backend",
+  skillsWorkflow: "Arbeitsweise",
+  skillOop: "Objektorientierung",
+  skillA11y: "Barrierefreiheit",
+  skillTeam: "Teamarbeit",
+  projectsLabel: "Meine Arbeit",
+  projectsTitle: "Projekte",
+  filterAll: "Alle",
+  filterLabel: "Projekte filtern",
+  projectContributions: "Mein Anteil",
+  projectLive: "Live-Demo",
+  projectScreenshot: "Screenshot von",
+  contactLabel: "Schreib mir",
+  contactTitle: "Kontakt",
+  contactIntro: "Du suchst einen motivierten Junior Frontend Developer? Schreib mir, ich antworte innerhalb von 24 Stunden.",
+  formName: "Name",
+  formEmail: "E-Mail",
+  formMessage: "Nachricht",
+  formSend: "Senden",
+  formSending: "Wird gesendet …",
+  formErrorName: "Bitte gib deinen Namen ein.",
+  formErrorEmail: "Bitte gib eine gültige E-Mail ein.",
+  formErrorMessage: "Die Nachricht ist zu kurz (mind. 10 Zeichen).",
+  formSuccess: "Danke! Deine Nachricht ist angekommen.",
+  formFailed: "Senden hat nicht geklappt. Bitte versuche es später noch einmal.",
+  footerImprint: "Impressum",
+  footerPrivacy: "Datenschutz"
+};
+
+/** Name of every text, e.g. "navAbout". TypeScript checks that each key exists. */
+export type TranslationKey = keyof typeof GERMAN;
+
+/** All English texts. TypeScript reports an error if one key is missing. */
+const ENGLISH: Record<TranslationKey, string> = {
+  skipLink: "Skip to content",
+  languageButton: "DE",
+  languageButtonLabel: "Auf Deutsch wechseln",
+  burgerOpen: "Open menu",
+  burgerClose: "Close menu",
+  navAbout: "About me",
+  navSkills: "Skills",
+  navProjects: "Projects",
+  navContact: "Contact",
+  heroText: "I build modern, accessible web applications with HTML, CSS, JavaScript and TypeScript.",
+  heroButtonProjects: "View projects",
+  heroButtonContact: "Get in touch",
+  aboutLabel: "Who I am",
+  aboutTitle: "About me",
+  aboutTextOne: "I studied civil engineering and worked in underground construction. There I learned to plan carefully and keep going until something really stands.",
+  aboutTextTwo: "Since December 2024 I have been training as a software developer with a focus on frontend at the Developer Akademie. I learn best by building real projects, alone and in a team.",
+  aboutTextThree: "I live in Herne, Germany, and enjoy working on-site in the Ruhr area or remotely.",
+  skillsLabel: "What I know",
+  skillsTitle: "Skills",
+  skillsLanguages: "Languages",
+  skillsTools: "Tools & Backend",
+  skillsWorkflow: "Way of working",
+  skillOop: "Object-oriented programming",
+  skillA11y: "Accessibility",
+  skillTeam: "Teamwork",
+  projectsLabel: "My work",
+  projectsTitle: "Projects",
+  filterAll: "All",
+  filterLabel: "Filter projects",
+  projectContributions: "My part",
+  projectLive: "Live demo",
+  projectScreenshot: "Screenshot of",
+  contactLabel: "Write to me",
+  contactTitle: "Contact",
+  contactIntro: "Looking for a motivated junior frontend developer? Write to me, I will answer within 24 hours.",
+  formName: "Name",
+  formEmail: "Email",
+  formMessage: "Message",
+  formSend: "Send",
+  formSending: "Sending …",
+  formErrorName: "Please enter your name.",
+  formErrorEmail: "Please enter a valid email.",
+  formErrorMessage: "Message is too short (min. 10 characters).",
+  formSuccess: "Thanks! Your message has arrived.",
+  formFailed: "Sending failed. Please try again later.",
+  footerImprint: "Legal notice",
+  footerPrivacy: "Privacy policy"
+};
+
+/** All page texts in German and English. */
+export const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
+  de: GERMAN,
+  en: ENGLISH
+};
