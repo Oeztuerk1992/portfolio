@@ -1,6 +1,9 @@
+import { PROJECTS } from "../data/projects";
 import { TYPING_WORDS } from "../data/typing-words";
+import type { Language } from "../types/types";
 import { LanguageSwitcher } from "./language-switcher";
 import { Navigation } from "./navigation";
+import { ProjectGallery } from "./project-gallery";
 import { ScrollReveal } from "./scroll-reveal";
 import { TypingEffect } from "./typing-effect";
 
@@ -11,6 +14,7 @@ export class PortfolioApp {
   private languageSwitcher: LanguageSwitcher;
   private navigation: Navigation;
   private typingEffect: TypingEffect;
+  private projectGallery: ProjectGallery;
   private scrollReveal: ScrollReveal;
 
   constructor() {
@@ -18,6 +22,7 @@ export class PortfolioApp {
     const language = this.languageSwitcher.getLanguage();
     this.navigation = new Navigation(this.languageSwitcher);
     this.typingEffect = new TypingEffect("typingText", TYPING_WORDS[language]);
+    this.projectGallery = new ProjectGallery("projectList", ".filter-button", PROJECTS, language);
     this.scrollReveal = new ScrollReveal(".reveal");
   }
 
@@ -26,9 +31,19 @@ export class PortfolioApp {
    */
   init(): void {
     this.languageSwitcher.init();
-    this.languageSwitcher.onChange((language) => this.typingEffect.setWords(TYPING_WORDS[language]));
+    this.languageSwitcher.onChange((language) => this.changeLanguage(language));
     this.navigation.init();
     this.typingEffect.start();
+    this.projectGallery.init();
     this.scrollReveal.init();
+  }
+
+  /**
+   * Updates the parts that are built by TypeScript after a language change.
+   * @param language - "de" or "en".
+   */
+  private changeLanguage(language: Language): void {
+    this.typingEffect.setWords(TYPING_WORDS[language]);
+    this.projectGallery.setLanguage(language);
   }
 }

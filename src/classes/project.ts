@@ -34,13 +34,6 @@ export class Project {
   }
 
   /**
-   * @returns True if the card should tilt on mouse move.
-   */
-  canTilt(): boolean {
-    return !this.data.isFeatured;
-  }
-
-  /**
    * Prepares all parts and returns the HTML of the project card.
    * @param language - "de" or "en".
    */
