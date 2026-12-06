@@ -1,0 +1,73 @@
+/* ========== CONTACT ========== */
+.contact-intro {
+  max-width: 640px;
+  margin-bottom: 32px;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+}
+
+.contact-form label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+/* Blue border plus the outline from base.css */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Set in contact-form.ts when a field is wrong */
+.contact-form .invalid {
+  border-color: var(--error);
+}
+
+.contact-form .button {
+  align-self: flex-start;
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 13px;
+  min-height: 20px;
+  margin: 4px 0 12px;
+}
+
+/* Spam trap: moved far out of the screen */
+.trap-field {
+  position: absolute;
+  left: -9999px;
+}
+
+.form-status {
+  margin-top: 16px;
+}
+
+/* Set in contact-form.ts */
+.form-status.success {
+  color: var(--success);
+}
+
+.form-status.failed {
+  color: var(--error);
+}

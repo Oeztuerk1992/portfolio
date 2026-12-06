@@ -1,6 +1,7 @@
 import { PROJECTS } from "../data/projects";
 import { TYPING_WORDS } from "../data/typing-words";
 import type { Language } from "../types/types";
+import { ContactForm } from "./contact-form";
 import { LanguageSwitcher } from "./language-switcher";
 import { Navigation } from "./navigation";
 import { ProjectGallery } from "./project-gallery";
@@ -15,6 +16,7 @@ export class PortfolioApp {
   private navigation: Navigation;
   private typingEffect: TypingEffect;
   private projectGallery: ProjectGallery;
+  private contactForm: ContactForm;
   private scrollReveal: ScrollReveal;
 
   constructor() {
@@ -23,6 +25,7 @@ export class PortfolioApp {
     this.navigation = new Navigation(this.languageSwitcher);
     this.typingEffect = new TypingEffect("typingText", TYPING_WORDS[language]);
     this.projectGallery = new ProjectGallery("projectList", ".filter-button", PROJECTS, language);
+    this.contactForm = new ContactForm(this.languageSwitcher);
     this.scrollReveal = new ScrollReveal(".reveal");
   }
 
@@ -35,6 +38,7 @@ export class PortfolioApp {
     this.navigation.init();
     this.typingEffect.start();
     this.projectGallery.init();
+    this.contactForm.init();
     this.scrollReveal.init();
   }
 
