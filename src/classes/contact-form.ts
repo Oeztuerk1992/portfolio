@@ -1,4 +1,5 @@
 import type { TranslationKey } from "../data/translations";
+import { MessageService } from "../services/message-service";
 import type { LanguageSwitcher } from "./language-switcher";
 
 /** Simple check: text@text.text */
@@ -19,7 +20,10 @@ export class ContactForm {
   private nameInput: HTMLInputElement;
   private emailInput: HTMLInputElement;
   private messageInput: HTMLTextAreaElement;
+  private trapInput: HTMLInputElement;
+  private sendButton: HTMLButtonElement;
   private status: HTMLElement;
+  private messageService: MessageService;
 
   /**
    * @param languageSwitcher - Gives the texts in the current language.
@@ -30,7 +34,10 @@ export class ContactForm {
     this.nameInput = document.getElementById("inputName") as HTMLInputElement;
     this.emailInput = document.getElementById("inputEmail") as HTMLInputElement;
     this.messageInput = document.getElementById("inputMessage") as HTMLTextAreaElement;
+    this.trapInput = document.getElementById("inputWebsite") as HTMLInputElement;
+    this.sendButton = document.getElementById("sendButton") as HTMLButtonElement;
     this.status = document.getElementById("formStatus") as HTMLElement;
+    this.messageService = new MessageService();
   }
 
   /**
@@ -41,16 +48,58 @@ export class ContactForm {
   }
 
   /**
-   * Stops the page reload, checks all fields and shows the result.
+   * Stops the page reload, checks all fields and sends the message.
    * @param event - The submit event.
    */
-  private handleSubmit(event: SubmitEvent): void {
+  private async handleSubmit(event: SubmitEvent): Promise<void> {
     event.preventDefault();
     this.showStatus("", "");
-    if (this.isFormValid()) {
+    if (!this.isFormValid()) {
+      return;
+    }
+    if (this.isSpam()) {
+      this.form.reset();
+      return;
+    }
+    await this.sendMessage();
+  }
+
+  /**
+   * Sends the message and shows if it worked.
+   * The button is locked while sending, so nobody clicks twice.
+   */
+  private async sendMessage(): Promise<void> {
+    this.setSending(true);
+    const isSent = await this.messageService.send({
+      name: this.nameInput.value.trim(),
+      email: this.emailInput.value.trim(),
+      message: this.messageInput.value.trim()
+    });
+    this.setSending(false);
+    if (isSent) {
       this.showStatus("formSuccess", "success");
       this.form.reset();
+    } else {
+      this.showStatus("formFailed", "failed");
     }
+  }
+
+  /**
+   * Locks or unlocks the send button and changes its text.
+   * @param isSending - True while the message is on its way.
+   */
+  private setSending(isSending: boolean): void {
+    this.sendButton.disabled = isSending;
+    const key: TranslationKey = isSending ? "formSending" : "formSend";
+    this.sendButton.textContent = this.languageSwitcher.getText(key);
+  }
+
+  /**
+   * People can not see the trap field. If it is filled in, a bot sent the form.
+   * @returns True if the form was sent by a bot.
+   */
+  private isSpam(): boolean {
+    return this.trapInput.value !== "";
   }
 
   /**
