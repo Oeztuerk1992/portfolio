@@ -1,0 +1,199 @@
+/* ========== TABLET (up to 1024px) ========== */
+@media (max-width: 1024px) {
+  .hero-name {
+    font-size: 56px;
+  }
+
+  .hero-photo-frame {
+    width: 300px;
+    height: 300px;
+  }
+
+  .about-photo {
+    width: 260px;
+    height: 330px;
+  }
+
+  .skill-groups {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .project-featured {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ========== MOBILE (up to 768px) ========== */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  /* Menu slides in from the right.
+     visibility: hidden keeps the links out of the Tab order while closed. */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    max-width: 85%;
+    height: 100vh;
+    height: 100dvh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    background-color: var(--surface);
+    border-left: 1px solid var(--border);
+    visibility: hidden;
+    transition: right 0.4s, visibility 0.4s;
+    z-index: -1;
+  }
+
+  .nav.open {
+    right: 0;
+    visibility: visible;
+  }
+
+  .nav-link {
+    font-size: 20px;
+  }
+
+  /* Burger turns into an X */
+  .burger.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .burger.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Photo above the text */
+  .hero {
+    padding: 110px 0 100px;
+  }
+
+  .hero-container {
+    flex-direction: column-reverse;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-photo-frame {
+    width: 220px;
+    height: 220px;
+    padding: 6px;
+  }
+
+  .hero-role {
+    font-size: 15px;
+    letter-spacing: 4px;
+  }
+
+  .hero-name {
+    font-size: 40px;
+  }
+
+  .hero-text {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .section-title {
+    font-size: 32px;
+    margin-bottom: 32px;
+  }
+
+  .about-layout {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .about-photo {
+    width: 100%;
+    height: 380px;
+  }
+
+  .about-text p,
+  .contact-intro {
+    font-size: 16px;
+  }
+
+  .project-list {
+    grid-template-columns: 1fr;
+  }
+
+  .project-featured {
+    padding: 20px;
+  }
+
+  .project-featured .project-title {
+    font-size: 26px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .legal h1 {
+    font-size: 32px;
+  }
+}
+
+/* ========== SMALL PHONES (up to 400px) ========== */
+@media (max-width: 400px) {
+  .hero-name {
+    font-size: 34px;
+  }
+
+  .hero-role {
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .hero-buttons .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer-container {
+    gap: 16px;
+  }
+}
+
+/* ========== LESS MOTION ========== */
+/* For people who turned on "reduce motion" in their system */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
