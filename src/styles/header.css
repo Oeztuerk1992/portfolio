@@ -50,7 +50,7 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: 16px;
   color: var(--text-muted);
 }
 
@@ -111,13 +111,13 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text-muted);
   transition: color 0.3s;
 }
 
 .nav-number {
-  font-size: 11px;
+  font-size: 16px;
   letter-spacing: 1px;
   transition: color 0.3s;
 }

@@ -42,7 +42,7 @@ main,
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: 16px;
   color: var(--text-muted);
   pointer-events: none;
 }
