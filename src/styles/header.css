@@ -91,19 +91,13 @@
   transition: transform 0.3s, opacity 0.3s;
 }
 
-/* ========== INDEX (left side) ========== */
+/* ========== MAIN MENU (left side) ========== */
 .nav {
   position: fixed;
   left: 40px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 15;
-}
-
-.nav-label {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-bottom: 16px;
 }
 
 .nav-list {

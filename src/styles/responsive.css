@@ -1,5 +1,5 @@
 /* ========== SMALL LAPTOP AND TABLET (up to 1100px) ========== */
-/* The index moves into a menu behind the burger button */
+/* The menu moves behind the burger button */
 @media (max-width: 1100px) {
   .burger {
     display: flex;
@@ -67,7 +67,6 @@
   }
 
   .header-role,
-  .hud-coordinates,
   .hud-chapter {
     display: none;
   }

@@ -59,12 +59,6 @@ main,
   }
 }
 
-.hud-coordinates {
-  min-width: 190px;
-  text-align: right;
-  white-space: pre;
-}
-
 /* Thin line that fills while scrolling.
    --progress (0 to 1) is set in cursor-hud.ts */
 .hud-progress {

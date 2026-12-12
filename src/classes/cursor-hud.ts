@@ -1,12 +1,11 @@
 import type { ParticleScene } from "../three/particle-scene";
 
 /**
- * The small technical labels at the bottom of the screen (HUD = head-up display).
- * Shows the mouse position and the current chapter, and moves the 3D camera.
+ * The small labels at the bottom of the screen (HUD = head-up display).
+ * Shows the current chapter and the scroll progress, and moves the 3D camera with the mouse.
  */
 export class CursorHud {
   private scene: ParticleScene | null;
-  private coordinates: HTMLElement;
   private chapter: HTMLElement;
   private progressBar: HTMLElement;
 
@@ -15,7 +14,6 @@ export class CursorHud {
    */
   constructor(scene: ParticleScene | null) {
     this.scene = scene;
-    this.coordinates = document.getElementById("hudCoordinates") as HTMLElement;
     this.chapter = document.getElementById("hudChapter") as HTMLElement;
     this.progressBar = document.getElementById("hudProgress") as HTMLElement;
   }
@@ -39,14 +37,13 @@ export class CursorHud {
   }
 
   /**
-   * Shows the mouse position from 0 to 1 and hands it to the 3D scene.
+   * Hands the mouse position to the 3D scene, from -1 to 1.
    * @param event - The pointer event.
    */
   private handlePointer(event: PointerEvent): void {
-    const ratioX = event.clientX / window.innerWidth;
-    const ratioY = event.clientY / window.innerHeight;
-    this.coordinates.textContent = "X " + ratioX.toFixed(3) + "  Y " + ratioY.toFixed(3);
-    this.scene?.setPointer(ratioX * 2 - 1, ratioY * 2 - 1);
+    const pointerX = (event.clientX / window.innerWidth) * 2 - 1;
+    const pointerY = (event.clientY / window.innerHeight) * 2 - 1;
+    this.scene?.setPointer(pointerX, pointerY);
   }
 
   /**
