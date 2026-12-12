@@ -25,8 +25,10 @@ const MOBILE_WIDTH = 900;
 /** Distance of the camera from the center. */
 const CAMERA_DISTANCE = 7;
 
-/** Part of the screen width the shape moves to the side. */
-const SIDE_SHIFT = 0.24;
+/** Part of the screen width the shape moves to the right or left.
+ *  Left is a bit less, because the index menu stands there. */
+const SHIFT_RIGHT = 0.24;
+const SHIFT_LEFT = 0.17;
 
 /**
  * The 3D background of the page.
@@ -136,7 +138,7 @@ export class ParticleScene {
       fragmentShader: FRAGMENT_SHADER,
       uniforms: {
         uTime: { value: 0 },
-        uSize: { value: 70 },
+        uSize: { value: 58 },
         uPixelRatio: { value: 1 },
         uColorAccent: { value: new Color("#74b2f2") },
         uColorLight: { value: new Color("#eaf4ff") }
@@ -196,7 +198,8 @@ export class ParticleScene {
     const elapsed = this.timer.getElapsed();
     if (!this.reducesMotion) {
       this.material.uniforms.uTime.value = elapsed;
-      this.group.rotation.y = elapsed * 0.08;
+      // Swing gently left and right, so every shape stays recognisable.
+      this.group.rotation.y = Math.sin(elapsed * 0.3) * 0.4;
     }
     this.moveParticles();
     this.moveGroupToSide();
@@ -228,10 +231,10 @@ export class ParticleScene {
     const visibleWidth = visibleHeight * this.camera.aspect;
     let targetX = 0;
     if (!isMobile && this.side === "right") {
-      targetX = visibleWidth * SIDE_SHIFT;
+      targetX = visibleWidth * SHIFT_RIGHT;
     }
     if (!isMobile && this.side === "left") {
-      targetX = -visibleWidth * SIDE_SHIFT;
+      targetX = -visibleWidth * SHIFT_LEFT;
     }
     const targetScale = isMobile ? 0.8 : 1;
     this.group.position.x += (targetX - this.group.position.x) * 0.05;

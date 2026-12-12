@@ -24,7 +24,8 @@ function createRandom(seed: number): () => number {
   };
 }
 
-const random = createRandom(1992);
+/** Current random source. Every shape gets a fresh one in createShape(). */
+let random = createRandom(1992);
 
 /**
  * @param amount - Maximum distance from 0.
@@ -145,22 +146,22 @@ function createGalaxy(count: number): Point[] {
 /** Join: a kanban board with three columns and cards. */
 function createBoard(count: number): Point[] {
   const points: Point[] = [];
-  const columnsX = [-1.5, 0, 1.5];
+  const columnsX = [-1.3, 0, 1.3];
   const cardsPerColumn = [3, 2, 1];
   for (let index = 0; index < count; index++) {
     const column = Math.floor(random() * 3);
     const centerX = columnsX[column];
     const isHeader = random() < 0.15;
     if (isHeader) {
-      points.push(pointOnRectangle(centerX, 1.55, 1.25, 0.22));
+      points.push(pointOnRectangle(centerX, 1.55, 1.1, 0.22));
       continue;
     }
     const card = Math.floor(random() * cardsPerColumn[column]);
     const centerY = 0.95 - card * 0.85;
     if (random() < 0.7) {
-      points.push(pointOnRectangle(centerX, centerY, 1.25, 0.65));
+      points.push(pointOnRectangle(centerX, centerY, 1.1, 0.65));
     } else {
-      points.push([centerX + jitter(0.55), centerY + 0.12 - Math.floor(random() * 3) * 0.12, jitter(0.02)]);
+      points.push([centerX + jitter(0.45), centerY + 0.12 - Math.floor(random() * 3) * 0.12, jitter(0.02)]);
     }
   }
   return points.map((point) => rotate(point, -0.15, -0.35));
@@ -191,35 +192,43 @@ function createFish(count: number): Point[] {
       points.push([0.95 + x, 0.22 + y, side + z]);
     }
   }
-  return points.map((point) => rotate(point, 0.1, -0.5));
+  return points.map((point) => rotate([point[0] * 0.85, point[1] * 0.85, point[2] * 0.85], 0.1, -0.5));
 }
 
-/** Order app: a burger with bun, lettuce, cheese and patty. */
+/** Order app: a burger with bun, lettuce, cheese and patty. Layers have small gaps. */
 function createBurger(count: number): Point[] {
   const points: Point[] = [];
   for (let index = 0; index < count; index++) {
     const part = random();
     const angle = random() * Math.PI * 2;
-    if (part < 0.34) {
+    if (part < 0.32) {
       const [x, y, z] = pointOnSphere(1);
-      points.push([x * 1.6, 0.55 + Math.abs(y) * 0.95, z * 1.6]);
+      points.push([x * 1.5, 0.75 + Math.abs(y) * 0.95, z * 1.5]);
+    } else if (part < 0.34) {
+      const [x, y, z] = pointOnSphere(1);
+      const seed: Point = [x * 1.2, 0.75 + Math.abs(y) * 1.0, z * 1.2];
+      points.push(seed[1] > 1.3 ? seed : [seed[0] * 0.6, 1.62, seed[2] * 0.6]);
     } else if (part < 0.46) {
-      const radius = 1.75 + jitter(0.06);
-      points.push([Math.cos(angle) * radius, 0.38 + 0.08 * Math.sin(angle * 9), Math.sin(angle) * radius]);
+      const radius = 1.65 + jitter(0.08);
+      points.push([Math.cos(angle) * radius, 0.48 + 0.1 * Math.sin(angle * 9), Math.sin(angle) * radius]);
     } else if (part < 0.56) {
-      const x = jitter(1.6);
-      const z = jitter(1.6);
-      const droop = Math.max(Math.abs(x), Math.abs(z)) > 1.4 ? -0.12 : 0;
-      points.push([x, 0.18 + droop, z]);
-    } else if (part < 0.8) {
-      const radius = random() < 0.6 ? 1.65 : random() * 1.65;
-      points.push([Math.cos(angle) * radius, -0.12 + jitter(0.16), Math.sin(angle) * radius]);
+      const x = jitter(1.55);
+      const z = jitter(1.55);
+      const droop = Math.max(Math.abs(x), Math.abs(z)) > 1.3 ? -0.14 : 0;
+      points.push([x, 0.22 + droop, z]);
+    } else if (part < 0.78) {
+      const isEdge = random() < 0.55;
+      const radius = isEdge ? 1.6 : random() * 1.6;
+      const height = isEdge ? jitter(0.16) : (random() < 0.5 ? 0.16 : -0.16);
+      points.push([Math.cos(angle) * radius, -0.12 + height, Math.sin(angle) * radius]);
     } else {
-      const radius = random() < 0.6 ? 1.6 : random() * 1.6;
-      points.push([Math.cos(angle) * radius, -0.62 + jitter(0.17), Math.sin(angle) * radius]);
+      const isEdge = random() < 0.5;
+      const radius = isEdge ? 1.5 : random() * 1.5;
+      const height = isEdge ? jitter(0.2) : (random() < 0.5 ? 0.2 : -0.2);
+      points.push([Math.cos(angle) * radius, -0.72 + height, Math.sin(angle) * radius]);
     }
   }
-  return points.map((point) => rotate(point, 0.35, 0));
+  return points.map((point) => rotate([point[0] * 0.9, point[1] * 0.9 - 0.2, point[2] * 0.9], 0.22, 0));
 }
 
 /** One line of the lightning tree. */
@@ -243,18 +252,22 @@ function growBranch(branches: Branch[], start: Point, direction: Point, length: 
   if (depth === 0) {
     return;
   }
-  const children = random() < 0.4 ? 3 : 2;
+  const children = random() < 0.5 ? 3 : 2;
+  const startAngle = random() * Math.PI * 2;
   for (let child = 0; child < children; child++) {
-    const next: Point = [direction[0] + jitter(0.75), direction[1] + 0.35, direction[2] + jitter(0.75)];
+    // Spread the children evenly around the branch, like the spokes of a wheel.
+    const angle = startAngle + (child * Math.PI * 2) / children + jitter(0.4);
+    const spread = 0.75 + random() * 0.4;
+    const next: Point = [direction[0] + Math.cos(angle) * spread, direction[1] + 0.25, direction[2] + Math.sin(angle) * spread];
     const size = Math.hypot(next[0], next[1], next[2]);
-    growBranch(branches, end, [next[0] / size, next[1] / size, next[2] / size], length * 0.72, depth - 1);
+    growBranch(branches, end, [next[0] / size, next[1] / size, next[2] / size], length * 0.75, depth - 1);
   }
 }
 
 /** Contact: a glowing lightning tree. */
 function createTree(count: number): Point[] {
   const branches: Branch[] = [];
-  growBranch(branches, [0, -2.3, 0], [0, 1, 0], 1.25, 6);
+  growBranch(branches, [0, -2.2, 0], [0, 1, 0], 1.0, 7);
   const totalWeight = branches.reduce((sum, branch) => sum + branch.weight, 0);
   const points: Point[] = [];
   branches.forEach((branch) => {
@@ -290,6 +303,7 @@ const SHAPE_BUILDERS: Record<ShapeName, (count: number) => Point[]> = {
  * @param count - Number of particles.
  */
 export function createShape(shapeName: ShapeName, count: number): Float32Array {
+  random = createRandom(1992 + shapeName.length * 97);
   const points = SHAPE_BUILDERS[shapeName](count);
   while (points.length < count) {
     points.push(points[Math.floor(random() * points.length)]);
