@@ -7,6 +7,12 @@ export type LocalizedText = Record<Language, string>;
 /** A list of texts that exists in both languages. */
 export type LocalizedList = Record<Language, string[]>;
 
+/** Shapes the 3D particles can form. One per part of the page. */
+export type ShapeName = "sphere" | "helix" | "galaxy" | "board" | "fish" | "burger" | "tree";
+
+/** Where the particle shape stands on big screens. */
+export type ShapeSide = "left" | "right" | "center";
+
 /** Category of a project. The filter buttons use these values. */
 export type ProjectCategory = "webapp" | "game";
 
