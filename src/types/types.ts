@@ -13,20 +13,16 @@ export type ShapeName = "sphere" | "helix" | "galaxy" | "board" | "fish" | "burg
 /** Where the particle shape stands on big screens. */
 export type ShapeSide = "left" | "right" | "center";
 
-/** Category of a project. The filter buttons use these values. */
-export type ProjectCategory = "webapp" | "game";
-
-/** Value of a filter button: one category or "all". */
-export type ProjectFilter = ProjectCategory | "all";
-
 /** All data of one project, as written in projects.ts. */
 export interface ProjectData {
+  /** Short name for the link in the index, e.g. "join" becomes #project-join. */
+  id: string;
   /** Name of the project. */
   title: string;
-  /** Used by the filter. */
-  category: ProjectCategory;
-  /** True for the main project. It gets a big card. */
-  isFeatured: boolean;
+  /** Shape the 3D particles form while this project is on screen. */
+  shape: ShapeName;
+  /** Side of the 3D shape. The text stands on the other side. */
+  side: ShapeSide;
   /** Technologies used in the project. */
   technologies: string[];
   /** Screenshot path. Empty text if there is none yet. */

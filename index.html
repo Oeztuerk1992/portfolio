@@ -6,6 +6,7 @@
   <title>Sinan Öztürk | Junior Frontend Developer</title>
   <meta name="description" content="Portfolio von Sinan Öztürk, Junior Frontend Developer aus Herne. Projekte mit HTML, CSS, JavaScript, TypeScript, Firebase und Canvas.">
   <meta name="author" content="Sinan Öztürk">
+  <meta name="theme-color" content="#121824">
 
   <!-- Preview when the link is shared on LinkedIn or WhatsApp -->
   <meta property="og:title" content="Sinan Öztürk | Junior Frontend Developer">
@@ -20,86 +21,85 @@
   <!-- First thing for keyboard users: jump over the menu -->
   <a href="#main" class="skip-link" data-i18n="skipLink">Zum Inhalt springen</a>
 
+  <!-- ========== 3D BACKGROUND ========== -->
+  <!-- Only decoration: screen readers skip it -->
+  <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
   <!-- ========== HEADER ========== -->
   <header class="header" id="header">
-    <div class="container header-container">
-      <a href="#hero" class="logo" aria-label="Sinan Öztürk, zum Seitenanfang">SÖ<span class="logo-dot">.</span></a>
-
-      <nav class="nav" id="nav" aria-label="Hauptmenü">
-        <a href="#about" class="nav-link" data-i18n="navAbout">Über mich</a>
-        <a href="#skills" class="nav-link" data-i18n="navSkills">Skills</a>
-        <a href="#projects" class="nav-link" data-i18n="navProjects">Projekte</a>
-        <a href="#contact" class="nav-link" data-i18n="navContact">Kontakt</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="language-button" id="languageButton" aria-label="Switch to English">EN</button>
-        <button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+    <a href="#hero" class="logo" aria-label="Sinan Öztürk, zum Seitenanfang">SÖ<span class="logo-dot">.</span></a>
+    <p class="header-role mono">Junior Frontend Developer</p>
+    <div class="header-actions">
+      <button type="button" class="language-button mono" id="languageButton" aria-label="Switch to English">EN</button>
+      <button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
+
+  <!-- ========== INDEX (main menu) ========== -->
+  <nav class="nav" id="nav" aria-label="Hauptmenü">
+    <p class="nav-label mono" data-i18n="indexLabel">Index</p>
+    <ol class="nav-list" id="navList">
+      <li><a href="#hero" class="nav-link"><span class="nav-number mono">01</span><span data-i18n="navStart">Start</span></a></li>
+      <li><a href="#about" class="nav-link"><span class="nav-number mono">02</span><span data-i18n="navAbout">Über mich</span></a></li>
+      <li><a href="#skills" class="nav-link"><span class="nav-number mono">03</span><span data-i18n="navSkills">Skills</span></a></li>
+      <!-- project-gallery.ts adds one link per project here -->
+      <li id="navContactItem"><a href="#contact" class="nav-link"><span class="nav-number mono">07</span><span data-i18n="navContact">Kontakt</span></a></li>
+    </ol>
+  </nav>
 
   <main id="main">
 
     <!-- ========== HERO ========== -->
-    <section class="hero" id="hero">
-      <div class="container hero-container">
-        <div class="hero-content">
-          <!-- The typing effect replaces this text. Screen readers ignore the animation. -->
-          <p class="hero-role" aria-hidden="true">
-            <span id="typingText">Junior Frontend Developer</span><span class="typing-cursor">|</span>
-          </p>
-          <h1 class="hero-name">
-            Sinan Öztürk
-            <span class="visually-hidden">, Junior Frontend Developer</span>
-          </h1>
-          <p class="hero-text" data-i18n="heroText">Ich baue moderne, barrierearme Web-Anwendungen mit HTML, CSS, JavaScript und TypeScript.</p>
-          <div class="hero-buttons">
-            <a href="#projects" class="button button-filled" data-i18n="heroButtonProjects">Projekte ansehen</a>
-            <a href="#contact" class="button button-outline" data-i18n="heroButtonContact">Kontakt aufnehmen</a>
-          </div>
-        </div>
-
-        <div class="hero-photo-frame">
-          <img src="img/profile.jpg" alt="Porträt von Sinan Öztürk" class="hero-photo" width="800" height="800" fetchpriority="high">
+    <section class="chapter chapter-hero" id="hero" data-shape="sphere" data-side="right" aria-labelledby="heroTitle">
+      <div class="chapter-inner panel-left">
+        <p class="mono-label" aria-hidden="true">
+          <span class="label-dot"></span><span id="typingText">Junior Frontend Developer</span><span class="typing-cursor">_</span>
+        </p>
+        <h1 class="hero-name" id="heroTitle">
+          Sinan<br>Öztürk
+          <span class="visually-hidden">, Junior Frontend Developer</span>
+        </h1>
+        <p class="hero-text" data-i18n="heroText">Ich baue moderne, barrierearme Web-Anwendungen mit HTML, CSS, JavaScript und TypeScript.</p>
+        <p class="hero-location mono" data-i18n="heroLocation">Herne · Ruhrgebiet · Remote</p>
+        <div class="button-row">
+          <a href="#project-join" class="button button-filled" data-i18n="heroButtonProjects">Projekte ansehen</a>
+          <a href="#contact" class="button button-outline" data-i18n="heroButtonContact">Kontakt aufnehmen</a>
         </div>
       </div>
-
-      <a href="#about" class="scroll-hint" aria-label="Nach unten scrollen">
-        <span class="scroll-mouse"></span>
-      </a>
     </section>
 
     <!-- ========== ABOUT ========== -->
-    <section class="section" id="about" aria-labelledby="aboutTitle">
-      <div class="container">
-        <p class="section-label reveal" data-i18n="aboutLabel">Wer ich bin</p>
-        <h2 class="section-title reveal" id="aboutTitle" data-i18n="aboutTitle">Über mich</h2>
-
-        <div class="about-layout reveal">
-          <img src="img/about.jpg" alt="Sinan Öztürk am Arbeitsplatz" class="about-photo" width="640" height="800" loading="lazy">
-          <div class="about-text">
-            <p data-i18n="aboutTextOne">Ich habe Bauingenieurwesen studiert und im Tiefbau gearbeitet. Dort habe ich gelernt, sauber zu planen und dranzubleiben, bis etwas wirklich steht.</p>
-            <p data-i18n="aboutTextTwo">Seit Dezember 2024 mache ich eine Weiterbildung zum Softwareentwickler mit Schwerpunkt Frontend an der Developer Akademie. Ich lerne am besten, indem ich echte Projekte baue, allein und im Team.</p>
-            <p data-i18n="aboutTextThree">Ich wohne in Herne und arbeite gerne vor Ort im Ruhrgebiet oder remote.</p>
+    <section class="chapter" id="about" data-shape="helix" data-side="left" aria-labelledby="aboutTitle">
+      <div class="chapter-inner panel-right reveal">
+        <div class="glass">
+          <p class="mono-label"><span class="label-dot"></span><span data-i18n="aboutLabel">Wer ich bin</span></p>
+          <h2 class="chapter-title" id="aboutTitle" data-i18n="aboutTitle">Über mich</h2>
+          <div class="about-layout">
+            <img src="img/about.jpg" alt="Sinan Öztürk am Arbeitsplatz" class="about-photo" width="640" height="800" loading="lazy">
+            <div class="about-text">
+              <p data-i18n="aboutTextOne">Ich habe Bauingenieurwesen studiert und im Tiefbau gearbeitet. Dort habe ich gelernt, sauber zu planen und dranzubleiben, bis etwas wirklich steht.</p>
+              <p data-i18n="aboutTextTwo">Seit Dezember 2024 mache ich eine Weiterbildung zum Softwareentwickler mit Schwerpunkt Frontend an der Developer Akademie. Ich lerne am besten, indem ich echte Projekte baue, allein und im Team.</p>
+              <p data-i18n="aboutTextThree">Ich wohne in Herne und arbeite gerne vor Ort im Ruhrgebiet oder remote.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========== SKILLS ========== -->
-    <section class="section" id="skills" aria-labelledby="skillsTitle">
-      <div class="container">
-        <p class="section-label reveal" data-i18n="skillsLabel">Was ich kann</p>
-        <h2 class="section-title reveal" id="skillsTitle" data-i18n="skillsTitle">Skills</h2>
+    <section class="chapter" id="skills" data-shape="galaxy" data-side="center" aria-labelledby="skillsTitle">
+      <div class="chapter-inner panel-wide reveal">
+        <p class="mono-label"><span class="label-dot"></span><span data-i18n="skillsLabel">Was ich kann</span></p>
+        <h2 class="chapter-title" id="skillsTitle" data-i18n="skillsTitle">Skills</h2>
 
-        <div class="skill-groups reveal">
-          <div class="skill-group">
-            <h3 class="skill-group-title" data-i18n="skillsLanguages">Sprachen</h3>
+        <div class="skill-groups">
+          <div class="glass skill-group">
+            <h3 class="skill-group-title mono" data-i18n="skillsLanguages">Sprachen</h3>
             <ul class="skill-list">
               <li class="skill">HTML</li>
               <li class="skill">CSS</li>
@@ -108,19 +108,19 @@
             </ul>
           </div>
 
-          <div class="skill-group">
-            <h3 class="skill-group-title" data-i18n="skillsTools">Tools &amp; Backend</h3>
+          <div class="glass skill-group">
+            <h3 class="skill-group-title mono" data-i18n="skillsTools">Tools &amp; Backend</h3>
             <ul class="skill-list">
               <li class="skill">Git &amp; GitHub</li>
               <li class="skill">Firebase</li>
               <li class="skill">Supabase</li>
-              <li class="skill">REST-API</li>
+              <li class="skill">Three.js</li>
               <li class="skill">Vite</li>
             </ul>
           </div>
 
-          <div class="skill-group">
-            <h3 class="skill-group-title" data-i18n="skillsWorkflow">Arbeitsweise</h3>
+          <div class="glass skill-group">
+            <h3 class="skill-group-title mono" data-i18n="skillsWorkflow">Arbeitsweise</h3>
             <ul class="skill-list">
               <li class="skill" data-i18n="skillOop">Objektorientierung</li>
               <li class="skill">Responsive Design</li>
@@ -134,70 +134,65 @@
     </section>
 
     <!-- ========== PROJECTS ========== -->
-    <section class="section" id="projects" aria-labelledby="projectsTitle">
-      <div class="container">
-        <p class="section-label reveal" data-i18n="projectsLabel">Meine Arbeit</p>
-        <h2 class="section-title reveal" id="projectsTitle" data-i18n="projectsTitle">Projekte</h2>
-
-        <div class="filter-bar reveal" role="group" aria-labelledby="filterLabel">
-          <span class="visually-hidden" id="filterLabel" data-i18n="filterLabel">Projekte filtern</span>
-          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true" data-i18n="filterAll">Alle</button>
-          <button type="button" class="filter-button" data-filter="webapp" aria-pressed="false" data-i18n="filterWebApps">Web-Apps</button>
-          <button type="button" class="filter-button" data-filter="game" aria-pressed="false" data-i18n="filterGames">Spiele</button>
-        </div>
-
-        <!-- Filled by project-gallery.ts -->
-        <div class="project-list reveal" id="projectList"></div>
-      </div>
-    </section>
+    <!-- project-gallery.ts adds one chapter per project here -->
+    <h2 class="visually-hidden" data-i18n="projectsTitle">Projekte</h2>
+    <div id="projectChapters"></div>
 
     <!-- ========== CONTACT ========== -->
-    <section class="section" id="contact" aria-labelledby="contactTitle">
-      <div class="container">
-        <p class="section-label reveal" data-i18n="contactLabel">Schreib mir</p>
-        <h2 class="section-title reveal" id="contactTitle" data-i18n="contactTitle">Kontakt</h2>
-        <p class="contact-intro reveal" data-i18n="contactIntro">Du suchst einen motivierten Junior Frontend Developer? Schreib mir, ich antworte innerhalb von 24 Stunden.</p>
-        <p class="contact-mail reveal">
-          <span data-i18n="contactMailText">Direkt per E-Mail:</span>
-          <a href="mailto:sinan.oeztuerk.dev@gmail.com">sinan.oeztuerk.dev@gmail.com</a>
-        </p>
+    <section class="chapter" id="contact" data-shape="tree" data-side="left" aria-labelledby="contactTitle">
+      <div class="chapter-inner panel-right reveal">
+        <div class="glass">
+          <p class="mono-label"><span class="label-dot"></span><span data-i18n="contactLabel">Schreib mir</span></p>
+          <h2 class="chapter-title" id="contactTitle" data-i18n="contactTitle">Kontakt</h2>
+          <p class="contact-intro" data-i18n="contactIntro">Du suchst einen motivierten Junior Frontend Developer? Schreib mir, ich antworte innerhalb von 24 Stunden.</p>
+          <p class="contact-mail">
+            <span class="mono" data-i18n="contactMailText">Direkt per E-Mail:</span>
+            <a href="mailto:sinan.oeztuerk.dev@gmail.com">sinan.oeztuerk.dev@gmail.com</a>
+          </p>
 
-        <form class="card contact-form reveal" id="contactForm" novalidate>
-          <label for="inputName" data-i18n="formName">Name</label>
-          <input type="text" id="inputName" name="name" autocomplete="name" aria-describedby="errorName" required>
-          <p class="error-message" id="errorName" aria-live="polite"></p>
+          <form class="contact-form" id="contactForm" novalidate>
+            <label for="inputName" class="mono" data-i18n="formName">Name</label>
+            <input type="text" id="inputName" name="name" autocomplete="name" aria-describedby="errorName" required>
+            <p class="error-message" id="errorName" aria-live="polite"></p>
 
-          <label for="inputEmail" data-i18n="formEmail">E-Mail</label>
-          <input type="email" id="inputEmail" name="email" autocomplete="email" aria-describedby="errorEmail" required>
-          <p class="error-message" id="errorEmail" aria-live="polite"></p>
+            <label for="inputEmail" class="mono" data-i18n="formEmail">E-Mail</label>
+            <input type="email" id="inputEmail" name="email" autocomplete="email" aria-describedby="errorEmail" required>
+            <p class="error-message" id="errorEmail" aria-live="polite"></p>
 
-          <label for="inputMessage" data-i18n="formMessage">Nachricht</label>
-          <textarea id="inputMessage" name="message" rows="5" aria-describedby="errorMessage" required></textarea>
-          <p class="error-message" id="errorMessage" aria-live="polite"></p>
+            <label for="inputMessage" class="mono" data-i18n="formMessage">Nachricht</label>
+            <textarea id="inputMessage" name="message" rows="4" aria-describedby="errorMessage" required></textarea>
+            <p class="error-message" id="errorMessage" aria-live="polite"></p>
 
-          <!-- Spam trap: hidden for people, bots fill it in -->
-          <div class="trap-field" aria-hidden="true">
-            <label for="inputWebsite">Website</label>
-            <input type="text" id="inputWebsite" name="website" tabindex="-1" autocomplete="off">
-          </div>
+            <!-- Spam trap: hidden for people, bots fill it in -->
+            <div class="trap-field" aria-hidden="true">
+              <label for="inputWebsite">Website</label>
+              <input type="text" id="inputWebsite" name="website" tabindex="-1" autocomplete="off">
+            </div>
 
-          <button type="submit" class="button button-filled" id="sendButton" data-i18n="formSend">Senden</button>
-          <p class="form-status" id="formStatus" role="status"></p>
-        </form>
+            <button type="submit" class="button button-filled" id="sendButton" data-i18n="formSend">Senden</button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
       </div>
     </section>
 
   </main>
 
   <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="container footer-container">
-      <p>© 2026 Sinan Öztürk</p>
-      <a href="https://github.com/Oeztuerk1992" target="_blank" rel="noopener">GitHub</a>
-      <a href="impressum.html" data-i18n="footerImprint">Impressum</a>
-      <a href="datenschutz.html" data-i18n="footerPrivacy">Datenschutz</a>
-    </div>
+  <footer class="footer mono">
+    <p>© 2026 Sinan Öztürk</p>
+    <a href="https://github.com/Oeztuerk1992" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="impressum.html" data-i18n="footerImprint">Impressum</a>
+    <a href="datenschutz.html" data-i18n="footerPrivacy">Datenschutz</a>
   </footer>
+
+  <!-- ========== HUD (small technical labels) ========== -->
+  <div class="hud mono" aria-hidden="true">
+    <p class="hud-scroll"><span class="hud-arrow">↓</span> <span data-i18n="hudScroll">Scrollen</span></p>
+    <p class="hud-chapter" id="hudChapter">01 / 07</p>
+    <p class="hud-coordinates" id="hudCoordinates">X 0.500  Y 0.500</p>
+    <div class="hud-progress" id="hudProgress"></div>
+  </div>
 
   <script type="module" src="/src/main.ts"></script>
 </body>

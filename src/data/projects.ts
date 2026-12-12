@@ -1,14 +1,15 @@
 import type { ProjectData } from "../types/types";
 
 /**
- * All projects shown in the projects section.
- * The project with isFeatured: true is shown as a big card.
+ * All projects. Every project gets its own chapter on the page
+ * and its own 3D shape.
  */
 export const PROJECTS: ProjectData[] = [
   {
+    id: "join",
     title: "Join",
-    category: "webapp",
-    isFeatured: true,
+    shape: "board",
+    side: "right",
     technologies: ["HTML", "CSS", "JavaScript", "Firebase", "Git"],
     image: "img/projects/join-board.jpg",
     hoverImage: "img/projects/join-contacts.jpg",
@@ -38,9 +39,10 @@ export const PROJECTS: ProjectData[] = [
     githubUrl: "https://github.com/Oeztuerk1992/Join-Project"
   },
   {
+    id: "sharkie",
     title: "Sharkie",
-    category: "game",
-    isFeatured: false,
+    shape: "fish",
+    side: "left",
     technologies: ["HTML", "CSS", "JavaScript", "Canvas", "OOP"],
     image: "img/projects/sharkie-gameplay.jpg",
     hoverImage: "img/projects/sharkie-boss.jpg",
@@ -54,9 +56,10 @@ export const PROJECTS: ProjectData[] = [
     githubUrl: "https://github.com/Oeztuerk1992/sharkie"
   },
   {
+    id: "bestell-app",
     title: "Bestell-App",
-    category: "webapp",
-    isFeatured: false,
+    shape: "burger",
+    side: "right",
     technologies: ["HTML", "CSS", "JavaScript"],
     image: "img/projects/order-app-menu.jpg",
     hoverImage: "img/projects/order-app-basket.jpg",

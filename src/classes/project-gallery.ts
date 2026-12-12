@@ -1,91 +1,74 @@
-import type { Language, ProjectData, ProjectFilter } from "../types/types";
+import type { Language, ProjectData } from "../types/types";
 import { Project } from "./project";
-import { TiltCard } from "./tilt-card";
+
+/** Chapters before the projects: Start, About me, Skills. */
+const CHAPTERS_BEFORE_PROJECTS = 3;
 
 /**
- * Shows all projects and filters them by category.
+ * Builds one chapter and one index link per project.
  */
 export class ProjectGallery {
-  private list: HTMLElement;
-  private filterButtons: NodeListOf<HTMLButtonElement>;
+  private container: HTMLElement;
+  private navContactItem: HTMLElement;
   private projects: Project[];
-  private currentFilter: ProjectFilter = "all";
   private language: Language;
 
   /**
-   * @param listId - ID of the container for the cards.
-   * @param filterButtonSelector - CSS selector of the filter buttons.
    * @param projectData - Project data from projects.ts.
    * @param language - Start language.
    */
-  constructor(listId: string, filterButtonSelector: string, projectData: ProjectData[], language: Language) {
-    this.list = document.getElementById(listId) as HTMLElement;
-    this.filterButtons = document.querySelectorAll(filterButtonSelector);
-    this.projects = projectData.map((data) => new Project(data));
+  constructor(projectData: ProjectData[], language: Language) {
+    this.container = document.getElementById("projectChapters") as HTMLElement;
+    this.navContactItem = document.getElementById("navContactItem") as HTMLElement;
+    this.projects = projectData.map((data, index) => new Project(data, this.formatNumber(index)));
     this.language = language;
   }
 
   /**
-   * Connects the filter buttons and shows the projects.
+   * Builds the chapters and index links once, then fills in the texts.
    */
   init(): void {
-    this.filterButtons.forEach((button) => {
-      button.addEventListener("click", () => this.selectFilter(button));
-    });
-    this.render();
+    this.container.innerHTML = this.projects.map((project) => project.getChapterHtml()).join("");
+    this.addNavLinks();
+    this.fillPanels();
   }
 
   /**
-   * Shows the projects again in a new language.
+   * Writes the texts again in a new language.
+   * The chapters stay the same, so the scroll watchers keep working.
    * @param language - "de" or "en".
    */
   setLanguage(language: Language): void {
     this.language = language;
-    this.render();
+    this.fillPanels();
   }
 
   /**
-   * Builds the HTML of all matching projects first and writes it once.
-   * This is faster than innerHTML += inside a loop.
+   * Puts the project links into the index, before "Contact",
+   * and gives "Contact" the next number.
    */
-  private render(): void {
-    const visibleProjects = this.projects.filter((project) => project.matchesFilter(this.currentFilter));
-    const cardsHtml = visibleProjects.map((project) => project.getHtml(this.language)).join("");
-    this.list.innerHTML = cardsHtml;
-    this.activateTiltCards();
+  private addNavLinks(): void {
+    const linksHtml = this.projects.map((project) => project.getNavHtml()).join("");
+    this.navContactItem.insertAdjacentHTML("beforebegin", linksHtml);
+    const contactNumber = this.navContactItem.querySelector(".nav-number") as HTMLElement;
+    contactNumber.textContent = this.formatNumber(this.projects.length);
   }
 
   /**
-   * Saves the chosen filter and shows the matching projects.
-   * @param button - The clicked filter button.
+   * Writes the glass panel of every project in the current language.
    */
-  private selectFilter(button: HTMLButtonElement): void {
-    this.currentFilter = button.dataset.filter as ProjectFilter;
-    this.markActiveButton(button);
-    this.render();
-  }
-
-  /**
-   * Highlights only the clicked filter button.
-   * aria-pressed tells screen readers which filter is on.
-   * @param activeButton - The clicked filter button.
-   */
-  private markActiveButton(activeButton: HTMLButtonElement): void {
-    this.filterButtons.forEach((button) => {
-      const isActive = button === activeButton;
-      button.classList.toggle("active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
+  private fillPanels(): void {
+    this.projects.forEach((project) => {
+      const panel = document.getElementById(project.getPanelId()) as HTMLElement;
+      panel.innerHTML = project.getPanelHtml(this.language);
     });
   }
 
   /**
-   * Gives every new small project card the tilt effect.
+   * @param index - Position in the project list, starting at 0.
+   * @returns The number in the index, e.g. "04" for the first project.
    */
-  private activateTiltCards(): void {
-    const cards = this.list.querySelectorAll<HTMLElement>(".tilt-card");
-    cards.forEach((card) => {
-      const tiltCard = new TiltCard(card);
-      tiltCard.init();
-    });
+  private formatNumber(index: number): string {
+    return String(index + CHAPTERS_BEFORE_PROJECTS + 1).padStart(2, "0");
   }
 }

@@ -1,0 +1,317 @@
+/* ========== HERO ========== */
+.chapter-hero .chapter-inner {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.typing-cursor {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Big, thin name like a film title */
+.hero-name {
+  font-size: 120px;
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -3px;
+  margin-bottom: 32px;
+}
+
+.hero-text {
+  max-width: 520px;
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.hero-location {
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+/* ========== ABOUT ========== */
+.about-layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* Photo in blue tones, so it fits the dark page */
+.about-photo {
+  flex-shrink: 0;
+  width: 140px;
+  height: 180px;
+  object-fit: cover;
+  filter: grayscale(1) sepia(0.4) hue-rotate(170deg) saturate(1.6) brightness(0.9);
+  border: 1px solid var(--border-glow);
+}
+
+.about-text p {
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* ========== SKILLS ========== */
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.skill-group {
+  padding: 28px;
+}
+
+.skill-group-title {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.skill {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.skill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ========== PROJECTS ========== */
+.project-title {
+  position: relative;
+  font-size: 56px;
+  margin-bottom: 20px;
+}
+
+/* Thin line from the title to the 3D shape, like a label in a drawing */
+.project-title::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 140px;
+  height: 1px;
+}
+
+.panel-left .project-title::after {
+  left: calc(100% + 40px);
+  background: linear-gradient(to right, var(--accent), transparent);
+}
+
+.panel-right .project-title::after {
+  right: calc(100% + 40px);
+  background: linear-gradient(to left, var(--accent), transparent);
+}
+
+.project-description {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.project-contributions {
+  margin-top: 24px;
+}
+
+.project-contributions h4 {
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.project-contributions ul {
+  list-style: none;
+}
+
+.project-contributions li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.project-contributions li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+  list-style: none;
+  font-size: 11px;
+}
+
+.project-tags li {
+  padding: 4px 10px;
+  color: var(--accent);
+  background-color: rgba(116, 178, 242, 0.1);
+}
+
+/* Screenshot inside a small browser window */
+.project-image {
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 24px;
+  background-color: var(--background-deep);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  background-color: var(--border);
+}
+
+.browser-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.project-screens {
+  position: relative;
+}
+
+.project-screen {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  object-position: top left;
+  transition: opacity 0.4s;
+}
+
+/* Second screenshot lies on top and appears on hover */
+.project-screen-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.project-panel:hover .project-screen-hover {
+  opacity: 1;
+}
+
+/* ========== CONTACT ========== */
+.contact-intro {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.contact-mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 28px;
+  color: var(--text-muted);
+}
+
+.contact-mail a {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.contact-mail a:hover {
+  text-decoration: underline;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background-color: rgba(10, 15, 24, 0.6);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Set in contact-form.ts when a field is wrong */
+.contact-form .invalid {
+  border-color: var(--error);
+}
+
+.contact-form .button {
+  align-self: flex-start;
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 13px;
+  min-height: 20px;
+  margin: 4px 0 10px;
+}
+
+/* Spam trap: moved far out of the screen */
+.trap-field {
+  position: absolute;
+  left: -9999px;
+}
+
+.form-status {
+  margin-top: 16px;
+}
+
+/* Set in contact-form.ts */
+.form-status.success {
+  color: var(--success);
+}
+
+.form-status.failed {
+  color: var(--error);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 40px 40px 80px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.footer a:hover {
+  color: var(--accent);
+}

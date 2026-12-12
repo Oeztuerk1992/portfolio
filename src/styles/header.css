@@ -1,0 +1,151 @@
+/* ========== SKIP LINK ========== */
+/* Hidden above the page, slides in when it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 20px;
+  background-color: var(--accent);
+  color: var(--background-deep);
+  font-weight: 600;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ========== HEADER ========== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  padding: 0 40px;
+  transition: background-color 0.4s;
+}
+
+/* Set in navigation.ts when the page is scrolled */
+.header.scrolled {
+  background: linear-gradient(to bottom, rgba(10, 15, 24, 0.9), transparent);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.logo-dot {
+  color: var(--accent);
+}
+
+/* Small text in the middle of the header */
+.header-role {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.language-button {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.language-button:hover {
+  border-color: var(--accent);
+}
+
+/* Only visible on small screens (see responsive.css) */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger span {
+  width: 26px;
+  height: 2px;
+  background-color: var(--text);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ========== INDEX (left side) ========== */
+.nav {
+  position: fixed;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+}
+
+.nav-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+
+.nav-number {
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+/* Small line in front of the active link */
+.nav-link::before {
+  content: "";
+  width: 0;
+  height: 1px;
+  background-color: var(--accent);
+  transition: width 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text);
+}
+
+.nav-link.active .nav-number {
+  color: var(--accent);
+}
+
+.nav-link.active::before {
+  width: 16px;
+}

@@ -1,12 +1,8 @@
 /* All style files of the page, in this order */
 @import "./base.css";
+@import "./scene.css";
 @import "./header.css";
-@import "./hero.css";
-@import "./about.css";
-@import "./skills.css";
-@import "./effects.css";
-@import "./projects.css";
-@import "./contact.css";
-@import "./footer.css";
+@import "./chapters.css";
+@import "./sections.css";
 @import "./legal.css";
 @import "./responsive.css";

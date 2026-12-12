@@ -1,74 +1,88 @@
 import { TRANSLATIONS } from "../data/translations";
 import {
   getListItemTemplate,
-  getProjectCardTemplate,
+  getProjectChapterTemplate,
   getProjectContributionsTemplate,
   getProjectImageTemplate,
   getProjectLinkTemplate,
-  getProjectPlaceholderTemplate,
-  getProjectScreenTemplate,
-  getProjectTeamTemplate
+  getProjectNavTemplate,
+  getProjectPanelTemplate,
+  getProjectScreenTemplate
 } from "../templates/project-templates";
-import type { Language, ProjectData, ProjectFilter } from "../types/types";
+import type { Language, ProjectData } from "../types/types";
 
 /**
- * One project of the portfolio.
+ * One project of the portfolio. It knows how its chapter looks.
  */
 export class Project {
   private data: ProjectData;
+  private number: string;
 
   /**
    * @param data - Project data from projects.ts.
+   * @param number - Position in the index, e.g. "04".
    */
-  constructor(data: ProjectData) {
+  constructor(data: ProjectData, number: string) {
     this.data = data;
+    this.number = number;
   }
 
   /**
-   * Checks if the project fits the chosen filter.
-   * @param filter - "all" or a category like "api".
-   * @returns True if the project should be shown.
+   * @returns The id of the panel that holds the texts, e.g. "panel-join".
    */
-  matchesFilter(filter: ProjectFilter): boolean {
-    return filter === "all" || filter === this.data.category;
+  getPanelId(): string {
+    return "panel-" + this.data.id;
   }
 
   /**
-   * Prepares all parts and returns the HTML of the project card.
+   * Returns the empty chapter. The text stands opposite of the 3D shape.
+   */
+  getChapterHtml(): string {
+    const panelClass = this.data.side === "left" ? "panel-right" : "panel-left";
+    return getProjectChapterTemplate(this.data.id, this.data.shape, this.data.side, panelClass);
+  }
+
+  /**
+   * @returns The link of this project in the index menu.
+   */
+  getNavHtml(): string {
+    return getProjectNavTemplate(this.data.id, this.number, this.data.title);
+  }
+
+  /**
+   * Prepares all parts and returns the HTML of the glass panel.
    * @param language - "de" or "en".
    */
-  getHtml(language: Language): string {
-    return getProjectCardTemplate({
-      cardClass: this.getCardClass(),
+  getPanelHtml(language: Language): string {
+    return getProjectPanelTemplate(this.data.id, {
+      label: this.getLabel(language),
       title: this.data.title,
-      imageHtml: this.getImageHtml(language),
-      teamHtml: this.getTeamHtml(language),
       description: this.data.description[language],
       contributionHtml: this.getContributionHtml(language),
       technologyHtml: this.data.technologies.map(getListItemTemplate).join(""),
+      imageHtml: this.getImageHtml(language),
       linksHtml: this.getLinksHtml(language)
     });
   }
 
   /**
-   * The main project gets a big card. Small cards tilt on mouse move.
-   * @returns CSS classes of the card.
+   * @param language - "de" or "en".
+   * @returns For example "Projekt 04 · Teamprojekt · 3 Personen".
    */
-  private getCardClass(): string {
-    if (this.data.isFeatured) {
-      return "project project-featured";
-    }
-    return "project tilt-card";
+  private getLabel(language: Language): string {
+    const texts = TRANSLATIONS[language];
+    const teamText = this.data.team === null ? texts.projectSolo : this.data.team[language];
+    return texts.projectChapter + " " + this.number + " · " + teamText;
   }
 
   /**
-   * Returns the screenshot in a browser frame, or a placeholder.
+   * Returns the screenshot in a browser frame, or nothing.
    * The hover image gets an empty alt text, because it shows the same project.
    * @param language - "de" or "en".
    */
   private getImageHtml(language: Language): string {
     if (this.data.image === "") {
-      return getProjectPlaceholderTemplate(this.data.title);
+      return "";
     }
     const altText = TRANSLATIONS[language].projectScreenshot + " " + this.data.title;
     let screensHtml = getProjectScreenTemplate(this.data.image, altText, "");
@@ -76,17 +90,6 @@ export class Project {
       screensHtml += getProjectScreenTemplate(this.data.hoverImage, "", "project-screen-hover");
     }
     return getProjectImageTemplate(screensHtml);
-  }
-
-  /**
-   * @param language - "de" or "en".
-   * @returns Team badge, or empty text if there is no team info.
-   */
-  private getTeamHtml(language: Language): string {
-    if (this.data.team === null) {
-      return "";
-    }
-    return getProjectTeamTemplate(this.data.team[language]);
   }
 
   /**

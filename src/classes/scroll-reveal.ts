@@ -5,17 +5,18 @@ const REVEAL_THRESHOLD = 0.15;
  * Fades elements in as soon as they scroll into view.
  */
 export class ScrollReveal {
-  private elements: NodeListOf<HTMLElement>;
+  private selector: string;
 
   /**
    * @param selector - CSS selector of the elements, e.g. ".reveal".
    */
   constructor(selector: string) {
-    this.elements = document.querySelectorAll(selector);
+    this.selector = selector;
   }
 
   /**
-   * Starts watching all elements.
+   * Finds all elements and starts watching them.
+   * Call this after the projects were added to the page.
    * The class "js-ready" on <html> hides the elements first (see effects.css).
    * Without JavaScript this class is missing, so everything stays visible.
    */
@@ -23,7 +24,8 @@ export class ScrollReveal {
     document.documentElement.classList.add("js-ready");
     const options = { threshold: REVEAL_THRESHOLD };
     const observer = new IntersectionObserver((entries, watcher) => this.showVisible(entries, watcher), options);
-    this.elements.forEach((element) => observer.observe(element));
+    const elements = document.querySelectorAll<HTMLElement>(this.selector);
+    elements.forEach((element) => observer.observe(element));
   }
 
   /**

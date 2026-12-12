@@ -1,0 +1,118 @@
+/* ========== CHAPTERS ========== */
+/* Every part of the page fills the screen, like a scene in a film */
+.chapter {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0;
+}
+
+/* Space on the left for the index menu */
+.chapter-inner {
+  display: flex;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px 0 240px;
+}
+
+/* Text on the left, 3D shape on the right */
+.panel-left {
+  justify-content: flex-start;
+}
+
+/* Text on the right, 3D shape on the left */
+.panel-right {
+  justify-content: flex-end;
+}
+
+/* Text over the whole width, 3D shape in the middle */
+.panel-wide {
+  flex-direction: column;
+}
+
+.panel-left > .glass,
+.panel-right > .glass,
+.panel-left > .project-panel,
+.panel-right > .project-panel {
+  width: 100%;
+  max-width: 580px;
+}
+
+/* ========== GLASS PANEL ========== */
+.glass {
+  position: relative;
+  padding: 40px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-glow);
+  backdrop-filter: blur(14px);
+}
+
+/* Small corner marks, like in a viewfinder */
+.glass::before,
+.glass::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.glass::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.glass::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* ========== LABELS AND TITLES ========== */
+.mono-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+/* Small glowing dot in front of every label */
+.label-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.chapter-title {
+  font-size: 56px;
+  font-weight: 200;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 28px;
+}
+
+/* ========== REVEAL ON SCROLL ========== */
+/* Only hidden when JavaScript runs ("js-ready" is set in scroll-reveal.ts) */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(6px);
+  transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease;
+}
+
+/* Set in scroll-reveal.ts when the element is on screen */
+.js-ready .reveal.visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}

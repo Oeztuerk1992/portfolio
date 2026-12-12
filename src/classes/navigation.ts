@@ -28,8 +28,11 @@ export class Navigation {
 
   /**
    * Connects all events of the navigation.
+   * Call this after the projects were added, so their links and chapters are found.
    */
   init(): void {
+    this.links = document.querySelectorAll(".nav-link");
+    this.sections = document.querySelectorAll("section[id]");
     // passive: the browser does not need to wait for this code while scrolling.
     window.addEventListener("scroll", () => this.updateHeader(), { passive: true });
     this.burger.addEventListener("click", () => this.toggleMenu());

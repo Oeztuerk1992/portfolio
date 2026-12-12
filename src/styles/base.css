@@ -1,14 +1,18 @@
 /* ========== COLORS (same as the banner) ========== */
 :root {
   --background: #121824;
-  --surface: #1a2233;
+  --background-deep: #0a0f18;
+  --surface: rgba(18, 24, 36, 0.6);
   --border: #2a3448;
+  --border-glow: rgba(116, 178, 242, 0.22);
   --text: #ffffff;
   --text-muted: #a3adbf;
   --accent: #74b2f2;
   --accent-dark: #5a9ae0;
   --error: #ff6b6b;
   --success: #5fd39a;
+  --font-main: "Poppins", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
 /* ========== BASICS ========== */
@@ -20,14 +24,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
 }
 
 body {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-main);
   font-size: 16px;
+  font-weight: 300;
   line-height: 1.7;
-  background-color: var(--background);
+  background-color: var(--background-deep);
   color: var(--text);
   overflow-x: hidden;
 }
@@ -47,7 +51,6 @@ img {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
-  border-radius: 4px;
 }
 
 /* Hidden on screen, but still read by screen readers */
@@ -60,7 +63,16 @@ img {
   white-space: nowrap;
 }
 
-/* Same width for every part of the page, always centered */
+/* Technical font for small labels */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Used by the legal pages */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -70,18 +82,16 @@ img {
 /* ========== BUTTONS ========== */
 .button {
   display: inline-block;
-  padding: 14px 32px;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 15px;
+  padding: 14px 24px;
+  border-radius: 2px;
+  border: 1px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
   cursor: pointer;
-  border: 2px solid var(--accent);
-  transition: background-color 0.3s, color 0.3s, transform 0.3s;
-}
-
-.button:hover {
-  transform: translateY(-2px);
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
 }
 
 .button:disabled {
@@ -91,12 +101,11 @@ img {
 
 .button-filled {
   background-color: var(--accent);
-  color: var(--background);
+  color: var(--background-deep);
 }
 
 .button-filled:hover {
-  background-color: var(--accent-dark);
-  border-color: var(--accent-dark);
+  box-shadow: 0 0 24px rgba(116, 178, 242, 0.45);
 }
 
 .button-outline {
@@ -105,49 +114,11 @@ img {
 }
 
 .button-outline:hover {
-  background-color: var(--accent);
-  color: var(--background);
+  background-color: rgba(116, 178, 242, 0.12);
 }
 
-.button-small {
-  padding: 8px 20px;
-  font-size: 14px;
-}
-
-/* ========== SECTIONS ========== */
-.section {
-  padding: 100px 0;
-}
-
-/* Small blue text above the title */
-.section-label {
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 6px;
-  text-transform: uppercase;
-}
-
-.section-title {
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.2;
-  margin: 8px 0 48px;
-}
-
-.section-title::after {
-  content: "";
-  display: block;
-  width: 60px;
-  height: 3px;
-  margin-top: 16px;
-  background-color: var(--accent);
-}
-
-/* ========== CARD ========== */
-.card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px;
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
