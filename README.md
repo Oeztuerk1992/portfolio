@@ -7,7 +7,7 @@ My personal portfolio as a junior frontend developer.
 
 ## How the 3D background works
 
-- `src/three/particle-scene.ts` draws about 7,000 glowing particles with Three.js (3,500 on phones).
+- `src/three/particle-scene.ts` draws about 9,000 glowing particles with Three.js (4,500 on phones).
 - `src/three/shape-library.ts` builds one shape per chapter: sphere, helix, galaxy, kanban board (Join), fish (Sharkie), burger (order app) and a lightning tree (contact).
 - `src/classes/scroll-director.ts` watches which chapter is in the middle of the screen and tells the scene which shape to form. Every particle then flies a bit closer to its new place on every frame.
 - `src/three/shaders.ts` runs on the graphics card and paints each particle as a soft, blinking glow.

@@ -25,11 +25,11 @@ export const VERTEX_SHADER = `
     gl_PointSize = uSize * uPixelRatio * (0.35 + aRandom) / -viewPosition.z;
 
     vRandom = aRandom;
-    vBlink = 0.55 + 0.45 * sin(uTime * 1.6 + aRandom * 60.0);
+    vBlink = 0.8 + 0.2 * sin(uTime * 1.6 + aRandom * 60.0);
   }
 `;
 
-/** Paints a soft round glow in light blue or white. */
+/** Paints a round glow in light blue or white, with a bright core in the middle. */
 export const FRAGMENT_SHADER = `
   uniform vec3 uColorAccent;
   uniform vec3 uColorLight;
@@ -38,8 +38,11 @@ export const FRAGMENT_SHADER = `
 
   void main() {
     float distanceToCenter = length(gl_PointCoord - 0.5);
-    float glow = pow(smoothstep(0.5, 0.0, distanceToCenter), 2.2);
-    vec3 color = mix(uColorAccent, uColorLight, smoothstep(0.55, 1.0, vRandom));
-    gl_FragColor = vec4(color, glow * vBlink * 0.85);
+    float softGlow = smoothstep(0.5, 0.0, distanceToCenter);
+    float glow = pow(softGlow, 1.5);
+    float core = pow(softGlow, 6.0);
+    vec3 color = mix(uColorAccent, uColorLight, smoothstep(0.7, 1.0, vRandom));
+    color += core * 0.35;
+    gl_FragColor = vec4(color, (glow * 0.75 + core * 0.5) * vBlink);
   }
 `;

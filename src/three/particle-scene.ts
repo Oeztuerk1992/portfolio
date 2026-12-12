@@ -16,8 +16,8 @@ import { FRAGMENT_SHADER, VERTEX_SHADER } from "./shaders";
 import { createShape } from "./shape-library";
 
 /** Particles on big screens and on phones. */
-const PARTICLES_DESKTOP = 7000;
-const PARTICLES_MOBILE = 3500;
+const PARTICLES_DESKTOP = 9000;
+const PARTICLES_MOBILE = 4500;
 
 /** Screens narrower than this count as phone or small tablet. */
 const MOBILE_WIDTH = 900;
@@ -138,10 +138,10 @@ export class ParticleScene {
       fragmentShader: FRAGMENT_SHADER,
       uniforms: {
         uTime: { value: 0 },
-        uSize: { value: 58 },
+        uSize: { value: 66 },
         uPixelRatio: { value: 1 },
         uColorAccent: { value: new Color("#74b2f2") },
-        uColorLight: { value: new Color("#eaf4ff") }
+        uColorLight: { value: new Color("#ffffff") }
       },
       transparent: true,
       depthWrite: false,
